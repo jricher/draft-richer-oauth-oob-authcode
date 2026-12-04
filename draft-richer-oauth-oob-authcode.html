@@ -9,25 +9,25 @@
 <meta content="
        This client-side process allows clients to use the authorization code grant type without the ability to host the redirect_uri themselves. This process creates a single copyable value that the resource owner can copy from a simple helper page into the waiting client application. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="next generation" name="keyword">
 <meta content="unicorn" name="keyword">
 <meta content="AI-native" name="keyword">
 <meta content="draft-richer-oauth-oob-authcode-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.7
-    ConfigArgParse 1.7.7
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.11.10
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.8.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-richer-oauth-oob-authcode.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1028,7 +1028,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1043,11 +1043,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">OOB Auth Codes</td>
-<td class="right">September 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Richer</td>
-<td class="center">Expires 2 April 2027</td>
+<td class="center">Expires 7 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1060,12 +1060,12 @@ svg {
 <dd class="internet-draft">draft-richer-oauth-oob-authcode-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-09-29" class="published">29 September 2026</time>
+<time datetime="2026-12-04" class="published">4 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Informational</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-04-02">2 April 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-07">7 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1115,7 +1115,7 @@ svg {
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 2 April 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 7 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1156,10 +1156,13 @@ svg {
             <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-out-of-band-authorization-c" class="internal xref">Out of Band Authorization Code Transfer</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.1">
-                <p id="section-toc.1-1.2.2.1.1" class="keepWithNext"><a href="#section-2.1" class="auto internal xref">2.1</a>.  <a href="#name-creating-the-combined-code" class="internal xref">Creating the Combined Code</a></p>
+                <p id="section-toc.1-1.2.2.1.1" class="keepWithNext"><a href="#section-2.1" class="auto internal xref">2.1</a>.  <a href="#name-structure-of-the-combined-c" class="internal xref">Structure of the Combined Code</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.2">
-                <p id="section-toc.1-1.2.2.2.1"><a href="#section-2.2" class="auto internal xref">2.2</a>.  <a href="#name-processing-the-combined-cod" class="internal xref">Processing the Combined Code</a></p>
+                <p id="section-toc.1-1.2.2.2.1"><a href="#section-2.2" class="auto internal xref">2.2</a>.  <a href="#name-creating-the-combined-code" class="internal xref">Creating the Combined Code</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.3">
+                <p id="section-toc.1-1.2.2.3.1"><a href="#section-2.3" class="auto internal xref">2.3</a>.  <a href="#name-processing-the-combined-cod" class="internal xref">Processing the Combined Code</a></p>
 </li>
             </ul>
 </li>
@@ -1176,32 +1179,51 @@ svg {
                 <p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3" class="auto internal xref">3.3</a>.  <a href="#name-fall-through-for-static-pag" class="internal xref">Fall-through For Static Pages</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.4">
-                <p id="section-toc.1-1.3.2.4.1"><a href="#section-3.4" class="auto internal xref">3.4</a>.  <a href="#name-issuer-parameter" class="internal xref">Issuer Parameter</a></p>
+                <p id="section-toc.1-1.3.2.4.1"><a href="#section-3.4" class="auto internal xref">3.4</a>.  <a href="#name-parsing-the-version" class="internal xref">Parsing the Version</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
             <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
+                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-pkce-is-required" class="internal xref">PKCE Is Required</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-security-comparison-to-the-" class="internal xref">Security Comparison to the Device Grant</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
             <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
-            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-references" class="internal xref">References</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1">
-                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
-                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref"></a><a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
+                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref"></a><a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2">
+                <p id="section-toc.1-1.7.2.2.1"><a href="#section-7.2" class="auto internal xref"></a><a href="#name-informative-references" class="internal xref">Informative References</a></p>
 </li>
             </ul>
 </li>
-          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
-</li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-example-implementations" class="internal xref">Example Implementations</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
+                <p id="section-toc.1-1.8.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-combined-code-creation" class="internal xref">Combined Code Creation</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
+                <p id="section-toc.1-1.8.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-combined-code-validation" class="internal xref">Combined Code Validation</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1323,7 +1345,7 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
           <p id="section-2-2.1.1">The client registers its helper page <code>https://c.example.com/callback</code> as a valid <code>redirect_uri</code><a href="#section-2-2.1.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-2-2.2">
-          <p id="section-2-2.2.1">The client creates a <code>state</code> value and sends it with other parameters to the browser as part of the authorization URI; the client waits for a paste input<a href="#section-2-2.2.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.2.1">The client creates a <code>state</code> value and sends it with other parameters to the browser as part of the request to the authorization URI; the client waits for a paste input<a href="#section-2-2.2.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-2-2.3">
           <p id="section-2-2.3.1">The browser fetches the authorization URI at the AS<a href="#section-2-2.3.1" class="pilcrow">¶</a></p>
@@ -1335,7 +1357,7 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
           <p id="section-2-2.5.1">The browser fetches the helper page with the <code>code</code> and <code>state</code> parameters<a href="#section-2-2.5.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-2-2.6">
-          <p id="section-2-2.6.1">The helper page parses the <code>code</code> and <code>state</code> parameters in javascript and calculates the combined code using HKDF in <a href="#create" class="auto internal xref">Section 2.1</a><a href="#section-2-2.6.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.6.1">The helper page parses the <code>code</code> and <code>state</code> parameters in javascript and calculates the combined code using HKDF in <a href="#create" class="auto internal xref">Section 2.2</a><a href="#section-2-2.6.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-2-2.7">
           <p id="section-2-2.7.1">The user copies the combined code from the helper page<a href="#section-2-2.7.1" class="pilcrow">¶</a></p>
@@ -1344,94 +1366,151 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
           <p id="section-2-2.8.1">The user pastes the combined code into the client<a href="#section-2-2.8.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-2-2.9">
-          <p id="section-2-2.9.1">The client uses its stored <code>state</code> value to derive the <code>code</code> value from the combined code in <a href="#process" class="auto internal xref">Section 2.2</a><a href="#section-2-2.9.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.9.1">The client uses its stored <code>state</code> value to derive the <code>code</code> value from the combined code in <a href="#process" class="auto internal xref">Section 2.3</a><a href="#section-2-2.9.1" class="pilcrow">¶</a></p>
 </li>
         <li id="section-2-2.10">
-          <p id="section-2-2.10.1">The client presents the derived <code>code</code> value to the token endpoint for an access token, along with other parmeters<a href="#section-2-2.10.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.10.1">The client presents the derived <code>code</code> value to the token endpoint for an access token, along with other parameters<a href="#section-2-2.10.1" class="pilcrow">¶</a></p>
 </li>
       </ol>
-<p id="section-2-3">Throughout this process, the client and AS need not have previously agreed on any shared secrets or encodings. The client does not start an HTTP server and does not receive the call to the redirect URI at all.<a href="#section-2-3" class="pilcrow">¶</a></p>
-<p id="section-2-4">The client does need to know the value of the INFO parameter of the HKDF that the helper page uses and use the same value.<a href="#section-2-4" class="pilcrow">¶</a></p>
-<div id="create">
+<p id="section-2-3">Throughout this process, the client and AS need not have previously agreed on any shared secrets or encodings. The client does not start an HTTP server and does not receive the call to the redirect URI, instead relying on interactive input from the resource owner to deliver the response code.<a href="#section-2-3" class="pilcrow">¶</a></p>
+<p id="section-2-4">The client <span class="bcp14">MUST</span> use <span>[<a href="#PKCE" class="cite xref">PKCE</a>]</span> with the authorization code to protect against pasted code injection. This specification <span class="bcp14">MUST NOT</span> be used with any other grant type.<a href="#section-2-4" class="pilcrow">¶</a></p>
+<div id="code">
 <section id="section-2.1">
-        <h3 id="name-creating-the-combined-code">
-<a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-creating-the-combined-code" class="section-name selfRef">Creating the Combined Code</a>
+        <h3 id="name-structure-of-the-combined-c">
+<a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-structure-of-the-combined-c" class="section-name selfRef">Structure of the Combined Code</a>
         </h3>
-<p id="section-2.1-1">The <code>state</code> and <code>code</code> values are combined using a HKDF function <span>[<a href="#HKDF" class="cite xref">HKDF</a>]</span> and a simple bytewise XOR.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-2.1-2">
+<p id="section-2.1-1">The combined code is the bytewise XOR combination of the <code>code</code> value and the HKDF output of the client's <code>state</code> value, along with a prepended version flag and checksum.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
+<p id="section-2.1-2">The version flag is encoded in the highest bits of the prefix and defines the length of the checksum and the meaning of any leading flag bits. This specification defines the behavior of value <code>0</code> (zero) and reserves <code>1</code> (one) for future use.<a href="#section-2.1-2" class="pilcrow">¶</a></p>
+<p id="section-2.1-3">With version bit <code>0</code> (zero) there is a single bit flag to control the value of the <code>INFO</code> parameter of the HKDF calculation. This specification defines two options:<a href="#section-2.1-3" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-2.1-4.1">
+            <p id="section-2.1-4.1.1"><code>0</code>: The value of the <code>iss</code> parameter<a href="#section-2.1-4.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-2.1-4.2">
+            <p id="section-2.1-4.2.1"><code>1</code>: The fixed value <code>oauth-out-of-band-authorization-code</code><a href="#section-2.1-4.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-2.1-5">It is <span class="bcp14">RECOMMENDED</span> that compliant systems always require use of the <code>iss</code> parameter as in <span>[<a href="#OAUTH21" class="cite xref">OAUTH21</a>]</span>.<a href="#section-2.1-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="create">
+<section id="section-2.2">
+        <h3 id="name-creating-the-combined-code">
+<a href="#section-2.2" class="section-number selfRef">2.2. </a><a href="#name-creating-the-combined-code" class="section-name selfRef">Creating the Combined Code</a>
+        </h3>
+<p id="section-2.2-1">The helper page calculates and encodes the combined code based on the input parameters in the response from the authorization endpoint. The <code>state</code> and <code>code</code> values are combined using a HKDF function <span>[<a href="#HKDF" class="cite xref">HKDF</a>]</span> and a bytewise XOR. A prefix containing the version flag and checksum are prepended to the output.<a href="#section-2.2-1" class="pilcrow">¶</a></p>
+<p id="section-2.2-2">If the <code>iss</code> parameter is included, the helper page <span class="bcp14">MUST</span> use it as the <code>INFO</code>. If the <code>iss</code> parameter is not included, the fixed value <code>oauth-out-of-band-authorization-code</code> is used instead.<a href="#section-2.2-2" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-2.2-3">
 <pre>
+0.  INPUTS: code, state, iss
 1.  C  = UTF8(code)
-2.  KS = HKDF(ikm  = UTF8(state),
+2.  INFO = IF NONEMPTY(iss) : UTF8(iss)
+              ELSE: "oauth-out-of-band-authorization-code"
+3.  K = HKDF(ikm  = UTF8(state),
               salt = "" (zero-length),
               info = INFO,
               L    = len(C)) ; always the same length as C
-3.  E  = C ^ KS ; bytewise XOR
-4.  T  = SHA256(C)[0..2] ; checksum
-5.  CC = B64Uenc(T) || B64Uenc(E) ; concatenate the checksum
-</pre><a href="#section-2.1-2" class="pilcrow">¶</a>
+4.  E  = C ^ K ; bytewise XOR
+5.  S  = SHA256(C)[0..2] &amp; 0x3FFFFF; bitwise AND 22-bit checksum
+6.  F  = IF NONEMPTY(iss): 0b00  ; 2-bit binary value
+              ELSE: 0b01          ; 2-bit binary value
+7.  P  = ( F &lt;&lt; 22 ) | S  ; bitshift and bitwise OR
+8.  CC = B64Uenc(P) || B64Uenc(E) ; concatenate the checksum
+</pre><a href="#section-2.2-3" class="pilcrow">¶</a>
 </div>
-<ol start="1" type="1" class="normal type-1" id="section-2.1-3">
-<li id="section-2.1-3.1">
-            <p id="section-2.1-3.1.1">The <code>code</code> is translated to UTF8 bytes. Since the authorization code is ASCII per <span>[<a href="#OAUTH" class="cite xref">OAUTH</a>]</span>, no additional encoding is needed for valid inputs.<a href="#section-2.1-3.1.1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-2.2-4">
+<li id="section-2.2-4.1">
+            <p id="section-2.2-4.1.1">Translate the <code>code</code> to UTF8 bytes C. Since the authorization code is ASCII per <span>[<a href="#OAUTH" class="cite xref">OAUTH</a>]</span>, no additional encoding is needed for valid inputs.<a href="#section-2.2-4.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-2.1-3.2">
-            <p id="section-2.1-3.2.1">The HKDF function creates a derived key based on the <code>state</code> value, the result that is exactly the same length as the <code>code</code> value.<a href="#section-2.1-3.2.1" class="pilcrow">¶</a></p>
+          <li id="section-2.2-4.2">
+            <p id="section-2.2-4.2.1">Determine the INFO value based on whether the <code>iss</code> value is present on the page as described in <a href="#code" class="auto internal xref">Section 2.1</a>.<a href="#section-2.2-4.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-2.1-3.3">
-            <p id="section-2.1-3.3.1">The <code>code</code> value and the HKDF output are XORed together, bytewise, to create an encoded value E.<a href="#section-2.1-3.3.1" class="pilcrow">¶</a></p>
+          <li id="section-2.2-4.3">
+            <p id="section-2.2-4.3.1">Create a derived key K using the <code>state</code> value and INFO, the result that is exactly the same length as C.<a href="#section-2.2-4.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-2.1-3.4">
-            <p id="section-2.1-3.4.1">A 3-byte checksum is created by hashing the code value with <span>[<a href="#SHA256" class="cite xref">SHA256</a>]</span>.<a href="#section-2.1-3.4.1" class="pilcrow">¶</a></p>
+          <li id="section-2.2-4.4">
+            <p id="section-2.2-4.4.1">The code value C and the HKDF output K are XORed together, bytewise, to create an encoded value E.<a href="#section-2.2-4.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-2.1-3.5">
-            <p id="section-2.1-3.5.1">The combined code CC is the concatenated checksum from (4) and the encoded value E from (3), both separately base64 URL encoded (with no padding). <span>[<a href="#BASE64" class="cite xref">BASE64</a>]</span><a href="#section-2.1-3.5.1" class="pilcrow">¶</a></p>
+          <li id="section-2.2-4.5">
+            <p id="section-2.2-4.5.1">Create a checksum S by hashing the code value C with <span>[<a href="#SHA256" class="cite xref">SHA256</a>]</span>, extract the first 3 bytes, and mask to 22 bits.<a href="#section-2.2-4.5.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-2.2-4.6">
+            <p id="section-2.2-4.6.1">The version flag F is determined based on whether the <code>iss</code> value is present (therefore signalling the value of INFO to the client) as described in <a href="#code" class="auto internal xref">Section 2.1</a>.<a href="#section-2.2-4.6.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-2.2-4.7">
+            <p id="section-2.2-4.7.1">The prefix P places the two bits of the version flag F in the high bit positions of the 3 bytes holding the 22-bit checksum S using a left bitshift on the version and a bitwise OR against the checksum S.<a href="#section-2.2-4.7.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-2.2-4.8">
+            <p id="section-2.2-4.8.1">The combined code CC is the concatenated prefix from (7) and the encoded value E from (4), both separately base64 URL encoded (with no padding). <span>[<a href="#BASE64" class="cite xref">BASE64</a>]</span><a href="#section-2.2-4.8.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
-<p id="section-2.1-4">The helper page <span class="bcp14">MUST</span> display the combined code value to the user.<a href="#section-2.1-4" class="pilcrow">¶</a></p>
+<p id="section-2.2-5">The helper page <span class="bcp14">MUST</span> display the combined code value to the user after calculation, and <span class="bcp14">MUST</span> direct the user to enter the code exactly as is to their waiting client. If the helper page cannot process the combined code, it <span class="bcp14">MUST</span> instruct the user to use a fall-through mechanism described in <a href="#fallthrough" class="auto internal xref">Section 3.3</a>.<a href="#section-2.2-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="process">
-<section id="section-2.2">
+<section id="section-2.3">
         <h3 id="name-processing-the-combined-cod">
-<a href="#section-2.2" class="section-number selfRef">2.2. </a><a href="#name-processing-the-combined-cod" class="section-name selfRef">Processing the Combined Code</a>
+<a href="#section-2.3" class="section-number selfRef">2.3. </a><a href="#name-processing-the-combined-cod" class="section-name selfRef">Processing the Combined Code</a>
         </h3>
-<p id="section-2.2-1">When the client receives the combined code, it uses its <code>state</code> value and extracts the <code>code</code> value for use at the AS.<a href="#section-2.2-1" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-2.2-2">
+<p id="section-2.3-1">When the client receives the combined code, it uses its <code>state</code> value and extracts the <code>code</code> value for use at the AS. If the client knows the issuer value of the AS from discovery or configuration, it uses that as <code>iss</code> below. If the client does not know this value, all operations using <code>iss</code> below fail.<a href="#section-2.3-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-2.3-2">
 <pre>
-1.  T' = B64Udec(CC[0..3])
-2.  E  = B64Udec(CC[4..len(CC)])
-3.  KS = HKDF(ikm  = UTF8(state),
+1.   V  = B64Udec(CC[0..1]) &gt;&gt; 7 ; decode the first byte and bitshift to get the version
+2.   IF V != 0 : FAIL    ; only version 0 defined in this spec
+3.   P  = B64Udec(CC[0..3]) ; checksum and info flag (3 bytes total)
+4.   I = P &gt;&gt; 22 ; bitshift, I is guaranteed to be 0b00 or 0b01
+5.   INFO = IF I == 0: UTF8(iss)
+           ELSE: "oauth-out-of-band-authorization-code"
+6.   E  = B64Udec(CC[4...]) ; decode the remainder of the combined code string
+7.   K = HKDF(ikm  = UTF8(state),
               salt = "" (zero-length),
               info = INFO,
               L    = len(E))
-4.  C = E ^ KS ; bytewise XOR
-5.  T = SHA256(C)[0..2] ; checksum
-6.  If T != T': FAIL
-</pre><a href="#section-2.2-2" class="pilcrow">¶</a>
+8.   C = E ^ K ; bytewise XOR
+9.   S = SHA256(C)[0..2] &amp; 0x3FFFFF ; calculated actual checksum, masked to 22 bits
+10.  X = P &amp; 0x3FFFFF             ; bitwise AND, expected checksum, masked to 22 bits
+11.  If S != X: FAIL
+</pre><a href="#section-2.3-2" class="pilcrow">¶</a>
 </div>
-<ol start="1" type="1" class="normal type-1" id="section-2.2-3">
-<li id="section-2.2-3.1">
-            <p id="section-2.2-3.1.1">Extract the checksum as sent over the wire and decode it using Base64 URL with no padding <span>[<a href="#BASE64" class="cite xref">BASE64</a>]</span> into 3 bytes (4 Base64 chars).<a href="#section-2.2-3.1.1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-2.3-3">
+<li id="section-2.3-3.1">
+            <p id="section-2.3-3.1.1">Extract the first bit of the decoded combined code as the version marker V. Note that base64 works on bytes so here we're treating the first two characters as containing one byte plus 4 nonzero pad bits. See discussion and alternatives in <a href="#versionparse" class="auto internal xref">Section 3.4</a>.<a href="#section-2.3-3.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-2.2-3.2">
-            <p id="section-2.2-3.2.1">Decode the remainder of the string into a byte array representing the encoded value E.<a href="#section-2.2-3.2.1" class="pilcrow">¶</a></p>
+          <li id="section-2.3-3.2">
+            <p id="section-2.3-3.2.1">If the version marker V is anything other than '0', fail. Future versions would branch here instead of failing.<a href="#section-2.3-3.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-2.2-3.3">
-            <p id="section-2.2-3.3.1">The HKDF function creates the derived key based on the <code>state</code> value, the result is exactly the same length as the encoded value E.<a href="#section-2.2-3.3.1" class="pilcrow">¶</a></p>
+          <li id="section-2.3-3.3">
+            <p id="section-2.3-3.3.1">Extract the prefix of 3 bytes decoded total.<a href="#section-2.3-3.3.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-2.2-3.4">
-            <p id="section-2.2-3.4.1">The combined code and the HKDF output are XORed together, bytewise, to extract the <code>code</code>.<a href="#section-2.2-3.4.1" class="pilcrow">¶</a></p>
+          <li id="section-2.3-3.4">
+            <p id="section-2.3-3.4.1">Extract the info flag I with a right bitshift. Since the high bit is '0', this value is guaranteed to be either '0' or '1' and nothing else.<a href="#section-2.3-3.4.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-2.2-3.5">
-            <p id="section-2.2-3.5.1">A 3-byte checksum is created by hashing the extracted code value with <span>[<a href="#SHA256" class="cite xref">SHA256</a>]</span>.<a href="#section-2.2-3.5.1" class="pilcrow">¶</a></p>
+          <li id="section-2.3-3.5">
+            <p id="section-2.3-3.5.1">The INFO value is determined based on the value of the I flag as described in <a href="#code" class="auto internal xref">Section 2.1</a>.<a href="#section-2.3-3.5.1" class="pilcrow">¶</a></p>
 </li>
-          <li id="section-2.2-3.6">
-            <p id="section-2.2-3.6.1">If the checksum against the extracted code doesn't match the checksum sent over the wire, fail.<a href="#section-2.2-3.6.1" class="pilcrow">¶</a></p>
+          <li id="section-2.3-3.6">
+            <p id="section-2.3-3.6.1">Decode the remainder of the string into a byte array representing the encoded value E.<a href="#section-2.3-3.6.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-2.3-3.7">
+            <p id="section-2.3-3.7.1">Create the derived key K using the HKDF function based on the <code>state</code> value and INFO, the result is exactly the same length as the encoded value E.<a href="#section-2.3-3.7.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-2.3-3.8">
+            <p id="section-2.3-3.8.1">XOR the encoded combined code E and the HKDF output K, bytewise, to extract the <code>code</code> value C.<a href="#section-2.3-3.8.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-2.3-3.9">
+            <p id="section-2.3-3.9.1">Calculate a 3-byte checksum S by hashing the extracted code value with <span>[<a href="#SHA256" class="cite xref">SHA256</a>]</span>, extract the first 3 bytes, and mask to 22 bits.<a href="#section-2.3-3.9.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-2.3-3.10">
+            <p id="section-2.3-3.10.1">Mask the decoded prefix P from (3) to 22 bits to extract the checksum sent over the wire.<a href="#section-2.3-3.10.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-2.3-3.11">
+            <p id="section-2.3-3.11.1">If the checksum against the extracted code doesn't match the checksum sent over the wire, fail.<a href="#section-2.3-3.11.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
-<p id="section-2.2-4">Any combined codes equal to or fewer than the checksum length (4 characters / 3 decoded bytes) <span class="bcp14">MUST</span> be discarded.<a href="#section-2.2-4" class="pilcrow">¶</a></p>
-<p id="section-2.2-5">The client then uses the <code>code</code> value in its request to the token endpoint.<a href="#section-2.2-5" class="pilcrow">¶</a></p>
-<p id="section-2.2-6">If the <code>state</code> value doesn't match, the key derivation will fail to produce a valid code, and the token request will fail.<a href="#section-2.2-6" class="pilcrow">¶</a></p>
+<p id="section-2.3-4">Any combined codes equal to or fewer than the checksum length (4 characters / 3 decoded bytes in this version) <span class="bcp14">MUST</span> be discarded.<a href="#section-2.3-4" class="pilcrow">¶</a></p>
+<p id="section-2.3-5">If the client expects the <code>iss</code> field to be sent by the AS through configuration or discovery, and the I value indicates that it was not used to create the combined code, the client <span class="bcp14">MUST</span> reject the request.<a href="#section-2.3-5" class="pilcrow">¶</a></p>
+<p id="section-2.3-6">The client then uses the <code>code</code> value in its request to the token endpoint.<a href="#section-2.3-6" class="pilcrow">¶</a></p>
+<p id="section-2.3-7">If the <code>state</code> value doesn't match, the key derivation will produce the wrong K leading to the wrong C (code), and the token request will fail.<a href="#section-2.3-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1466,12 +1545,64 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
 <p id="section-3.3-2">To support such cases, the client <span class="bcp14">SHOULD</span> additionally support the user copying and pasting the entire helper page URL, with parameters, and extracting the <code>code</code> and <code>state</code> values directly, just as if the client had served the URL itself. For this case, there is no use of the HKDF to create a combined code.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="issuer-parameter">
+<div id="versionparse">
 <section id="section-3.4">
-        <h3 id="name-issuer-parameter">
-<a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-issuer-parameter" class="section-name selfRef">Issuer Parameter</a>
+        <h3 id="name-parsing-the-version">
+<a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-parsing-the-version" class="section-name selfRef">Parsing the Version</a>
         </h3>
-<p id="section-3.4-1">This process focuses only on the <code>code</code> and <code>state</code> parameters, and drops all other parameters including <code>iss</code>. This value could be used as the INFO parameter to the HKDF, but only if the client knows that the <code>iss</code> parameter is returned from the AS.<a href="#section-3.4-1" class="pilcrow">¶</a></p>
+<p id="section-3.4-1">In practical terms, the version flag can be detected without decoding the incoming string by looking at the first raw base64 encoded character.<a href="#section-3.4-1" class="pilcrow">¶</a></p>
+<table class="center" id="table-1">
+          <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">Version flag</th>
+              <th class="text-left" rowspan="1" colspan="1">INFO flag</th>
+              <th class="text-left" rowspan="1" colspan="1">First character</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>0</code>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>0</code> (<code>iss</code>)</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>A</code>–<code>P</code>
+</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>0</code>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>1</code> (fixed string)</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>Q</code>–<code>Z</code>, <code>a</code>–<code>f</code>
+</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>1</code>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">N/A (reserved)</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>g</code>–<code>z</code>, <code>0</code>–<code>9</code>, <code>-</code>, <code>_</code>
+</td>
+            </tr>
+          </tbody>
+        </table>
+<p id="section-3.4-3">The decoding algorithm can then alternatively be implemented as<a href="#section-3.4-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-3.4-4">
+<pre>
+1.   F  = CC[0] ; flag character
+2.   IF F != [A-Za-f]: FAIL    ; only version 0 defined in this spec
+3.   P  = B64Udec(CC[0..3]) ; checksum and info flag (3 bytes total)
+4+5. INFO = IF F == [A-P]: UTF8(iss)
+           ELSE: "oauth-out-of-band-authorization-code"
+(continue at step 6 above)
+</pre><a href="#section-3.4-4" class="pilcrow">¶</a>
+</div>
 </section>
 </div>
 </section>
@@ -1484,6 +1615,23 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
 <p id="section-4-1">This process provides no additional security protections beyond that already provided by the basic authorization code grant. While cryptographic functions are used, the <code>code</code> value is still passed in the browser during the first steps and is not kept secret.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <p id="section-4-2">The <code>code</code> and <code>state</code> values are passed to whatever server, CDN, or system serves the static helper page, including its mirrors and caches, as part of the HTTP GET request.<a href="#section-4-2" class="pilcrow">¶</a></p>
 <p id="section-4-3">The <code>state</code> value now needs to be cryptographically random enough to support the HKDF, and at the very least needs to be unique per request. Two identical (or guessable) state values could decode different codes on different requests.<a href="#section-4-3" class="pilcrow">¶</a></p>
+<div id="pkce-is-required">
+<section id="section-4.1">
+        <h3 id="name-pkce-is-required">
+<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-pkce-is-required" class="section-name selfRef">PKCE Is Required</a>
+        </h3>
+<p id="section-4.1-1">In order to prevent injection of an unrelated authorization code into a waiting client, the client has to use <span>[<a href="#PKCE" class="cite xref">PKCE</a>]</span> in its request.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="security-comparison-to-the-device-grant">
+<section id="section-4.2">
+        <h3 id="name-security-comparison-to-the-">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-security-comparison-to-the-" class="section-name selfRef">Security Comparison to the Device Grant</a>
+        </h3>
+<p id="section-4.2-1">The OAuth Device Grant <span>[<a href="#DEVICECODE" class="cite xref">DEVICECODE</a>]</span> also provides a way for a resource owner to deliver a code between two separate devices and complete an OAuth transaction. However, in the device grant, the client releases control over the shared code (the user code) and can only detect that someone used it at the authorization server. This aspect makes the device grant inherently phishable as described in <span>[<a href="#CROSSDEVICE" class="cite xref">CROSSDEVICE</a>]</span>.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-2">The authorization code, on the other hand, is protected by PKCE. A waiting client needs to have created the code verifier and sent the associated code challenge with its original request. Injecting an authorization code other than the one that's in response to the request at hand will be rejected by the authorization server, even if the delivery mechanism is compromised.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="iana">
@@ -1494,15 +1642,23 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
 <p id="section-5-1">This document has no IANA actions.<a href="#section-5-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="sec-combined-references">
+<div id="acknowledgments">
 <section id="section-6">
+      <h2 id="name-acknowledgments">
+<a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
+      </h2>
+<p id="section-6-1">Thank you to Jeff Lombardo and Pieter Kasselman for an early review of this work. Thank you to Luke Sanderson for implementation and deployment review.<a href="#section-6-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-combined-references">
+<section id="section-7">
       <h2 id="name-references">
-<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-references" class="section-name selfRef">References</a>
+<a href="#name-references" class="section-name selfRef">References</a>
       </h2>
 <div id="sec-normative-references">
-<section id="section-6.1">
+<section id="section-7.1">
         <h3 id="name-normative-references">
-<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
 <dt id="BASE64">[BASE64]</dt>
@@ -1516,6 +1672,14 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
 <dt id="OAUTH">[OAUTH]</dt>
         <dd>
 <span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"The OAuth 2.0 Authorization Framework"</span>, <span class="seriesInfo">RFC 6749</span>, <span class="seriesInfo">DOI 10.17487/RFC6749</span>, <time datetime="2012-10" class="refDate">October 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6749">https://www.rfc-editor.org/rfc/rfc6749</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="OAUTH21">[OAUTH21]</dt>
+        <dd>
+<span class="refAuthor">Hardt, D.</span>, <span class="refAuthor">Parecki, A.</span>, and <span class="refAuthor">T. Lodderstedt</span>, <span class="refTitle">"The OAuth 2.1 Authorization Framework"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-oauth-v2-1-17</span>, <time datetime="2026-10-30" class="refDate">30 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-17">https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-17</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="PKCE">[PKCE]</dt>
+        <dd>
+<span class="refAuthor">Sakimura, N., Ed.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">N. Agarwal</span>, <span class="refTitle">"Proof Key for Code Exchange by OAuth Public Clients"</span>, <span class="seriesInfo">RFC 7636</span>, <span class="seriesInfo">DOI 10.17487/RFC7636</span>, <time datetime="2015-09" class="refDate">September 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7636">https://www.rfc-editor.org/rfc/rfc7636</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
@@ -1533,11 +1697,15 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
 </section>
 </div>
 <div id="sec-informative-references">
-<section id="section-6.2">
+<section id="section-7.2">
         <h3 id="name-informative-references">
-<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+<a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="CROSSDEVICE">[CROSSDEVICE]</dt>
+        <dd>
+<span class="refAuthor">Kasselman, P.</span>, <span class="refAuthor">Fett, D.</span>, and <span class="refAuthor">F. Skokan</span>, <span class="refTitle">"Best Current Practice for Security of Cross-Device Flows"</span>, <span class="seriesInfo">BCP 247</span>, <span class="seriesInfo">RFC 10027</span>, <span class="seriesInfo">DOI 10.17487/RFC10027</span>, <time datetime="2026-08" class="refDate">August 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc10027">https://www.rfc-editor.org/rfc/rfc10027</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="DEVICECODE">[DEVICECODE]</dt>
       <dd>
 <span class="refAuthor">Denniss, W.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Jones, M.</span>, and <span class="refAuthor">H. Tschofenig</span>, <span class="refTitle">"OAuth 2.0 Device Authorization Grant"</span>, <span class="seriesInfo">RFC 8628</span>, <span class="seriesInfo">DOI 10.17487/RFC8628</span>, <time datetime="2019-08" class="refDate">August 2019</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8628">https://www.rfc-editor.org/rfc/rfc8628</a>&gt;</span>. </dd>
@@ -1547,12 +1715,184 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
 </div>
 </section>
 </div>
-<div id="acknowledgments">
+<div id="example-implementations">
 <section id="appendix-A">
-      <h2 id="name-acknowledgments">
-<a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
+      <h2 id="name-example-implementations">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-example-implementations" class="section-name selfRef">Example Implementations</a>
       </h2>
-<p id="appendix-A-1">Thank you to Jeff Lombardo and Pieter Kasselman for an early review of this work.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<div id="combined-code-creation">
+<section id="appendix-A.1">
+        <h3 id="name-combined-code-creation">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-combined-code-creation" class="section-name selfRef">Combined Code Creation</a>
+        </h3>
+<p id="appendix-A.1-1">A JavaScript implementation of the generation algorithm in <a href="#create" class="auto internal xref">Section 2.2</a>. <code>b64uenc</code> is a Base64 URL encoder with no padding (not included here). The inputs (expected to be taken from the query arguments) are as follows:<a href="#appendix-A.1-1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="appendix-A.1-2">
+          <dt id="appendix-A.1-2.1"><code>code</code></dt>
+          <dd style="margin-left: 1.5em" id="appendix-A.1-2.2">
+            <p id="appendix-A.1-2.2.1">The authorization code issued from the AS<a href="#appendix-A.1-2.2.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="appendix-A.1-2.3"><code>state</code></dt>
+          <dd style="margin-left: 1.5em" id="appendix-A.1-2.4">
+            <p id="appendix-A.1-2.4.1">The state value echoed by the AS<a href="#appendix-A.1-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="appendix-A.1-2.5"><code>iss</code></dt>
+          <dd style="margin-left: 1.5em" id="appendix-A.1-2.6">
+            <p id="appendix-A.1-2.6.1">The issuer value sent by the AS, or null (or empty) if not present<a href="#appendix-A.1-2.6.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+</dl>
+<div class="lang-javascript sourcecode" id="appendix-A.1-3">
+<pre>
+const FIXED_INFO = "oauth-out-of-band-authorization-code";
+
+async function createCombinedCode(code, state, iss) {
+  const utf8 = new TextEncoder();
+
+  // 1. C = UTF8(code)
+  const c = utf8.encode(code);
+
+  // 2. INFO = IF NONEMPTY(iss): UTF8(iss) ELSE: fixed value
+  const info = iss ? utf8.encode(iss) : utf8.encode(FIXED_INFO);
+
+  // 3. K = HKDF(ikm = UTF8(state), salt = "", info = INFO, L = len(C))
+  const ikm = await crypto.subtle.importKey("raw", utf8.encode(state), "HKDF", false, ["deriveBits"]);
+  const k = new Uint8Array(await crypto.subtle.deriveBits(
+    { name: "HKDF", hash: "SHA-256", salt: new Uint8Array(0), info: info },
+    ikm, c.length * 8));
+
+  // 4. E = C ^ K
+  const e = c.map((b, i) =&gt; b ^ k[i]);
+
+  // 5. S = SHA256(C)[0..2] &amp; 0x3FFFFF
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", c));
+  const s = ((h[0] &lt;&lt; 16) | (h[1] &lt;&lt; 8) | h[2]) &amp; 0x3FFFFF;
+
+  // 6. F = IF NONEMPTY(iss): 0b00 ELSE: 0b01
+  const f = iss ? 0b00 : 0b01;
+
+  // 7. P = (F &lt;&lt; 22) | S
+  const p = (f &lt;&lt; 22) | s;
+
+  // 8. CC = B64Uenc(P) || B64Uenc(E)
+  const prefix = new Uint8Array([(p &gt;&gt; 16) &amp; 0xFF, (p &gt;&gt; 8) &amp; 0xFF, p &amp; 0xFF]);
+  return b64uenc(prefix) + b64uenc(e);
+}
+</pre><a href="#appendix-A.1-3" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="combined-code-validation">
+<section id="appendix-A.2">
+        <h3 id="name-combined-code-validation">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-combined-code-validation" class="section-name selfRef">Combined Code Validation</a>
+        </h3>
+<p id="appendix-A.2-1">A Go implementation of the validation algorithm in <a href="#process" class="auto internal xref">Section 2.3</a>, using the version detection method in <a href="#versionparse" class="auto internal xref">Section 3.4</a>. The inputs are as follows:<a href="#appendix-A.2-1" class="pilcrow">¶</a></p>
+<span class="break"></span><dl class="dlParallel" id="appendix-A.2-2">
+          <dt id="appendix-A.2-2.1"><code>cc</code></dt>
+          <dd style="margin-left: 1.5em" id="appendix-A.2-2.2">
+            <p id="appendix-A.2-2.2.1">The combined code, pasted in by the user<a href="#appendix-A.2-2.2.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="appendix-A.2-2.3"><code>state</code></dt>
+          <dd style="margin-left: 1.5em" id="appendix-A.2-2.4">
+            <p id="appendix-A.2-2.4.1">The state value remembered from the authorization request<a href="#appendix-A.2-2.4.1" class="pilcrow">¶</a></p>
+</dd>
+          <dd class="break"></dd>
+<dt id="appendix-A.2-2.5"><code>issuer</code></dt>
+          <dd style="margin-left: 1.5em" id="appendix-A.2-2.6">
+            <p id="appendix-A.2-2.6.1">The expected value of the issuer expected to be returned, or empty if the issuer is not expected to be returned<a href="#appendix-A.2-2.6.1" class="pilcrow">¶</a></p>
+</dd>
+        <dd class="break"></dd>
+</dl>
+<p id="appendix-A.2-3">The output is the <code>code</code> to be sent to the token endpoint or an error.<a href="#appendix-A.2-3" class="pilcrow">¶</a></p>
+<div class="breakable lang-golang sourcecode" id="appendix-A.2-4">
+<pre>
+package oobcode
+
+import (
+        "crypto/hkdf"
+        "crypto/sha256"
+        "encoding/base64"
+        "errors"
+)
+
+const fixedInfo = "oauth-out-of-band-authorization-code"
+
+var b64u = base64.RawURLEncoding
+
+func ProcessCombinedCode(cc, state, issuer string) (string, error) {
+        if len(cc) &lt;= 4 {
+                return "", errors.New("combined code too short")
+        }
+
+        // 1. F = CC[0]
+        f := cc[0]
+
+        // 2. IF F != [A-Za-f]: FAIL
+        versFlag := f &gt;= 'A' &amp;&amp; f &lt;= 'Z' || f &gt;= 'a' &amp;&amp; f &lt;= 'f'
+        if !versFlag {
+                return "", errors.New("unsupported version")
+        }
+
+        // 3. P = B64Udec(CC[0..3])
+        pb, err := b64u.DecodeString(cc[0:4])
+        if err != nil {
+                return "", err
+        }
+        p := uint32(pb[0])&lt;&lt;16 | uint32(pb[1])&lt;&lt;8 | uint32(pb[2])
+
+        // 4+5. INFO = IF F == [A-P]: UTF8(iss) ELSE: fixed value
+        issFlag := f &gt;= 'A' &amp;&amp; f &lt;= 'P'
+        var info string
+        if issFlag {
+                if issuer == "" {
+                        return "", errors.New("issuer required but unknown")
+                }
+                info = issuer
+        } else {
+                if issuer != "" {
+                        return "", errors.New("issuer expected but not used")
+                }
+                info = fixedInfo
+        }
+
+        // 6. E = B64Udec(CC[4...])
+        e, err := b64u.DecodeString(cc[4:])
+        if err != nil {
+                return "", err
+        }
+
+        // 7. K = HKDF(ikm = UTF8(state), salt = "", info = INFO, L = len(E))
+        k, err := hkdf.Key(sha256.New, []byte(state), nil, info, len(e))
+        if err != nil {
+                return "", err
+        }
+
+        // 8. C = E ^ K
+        c := make([]byte, len(e))
+        for n := range e {
+                c[n] = e[n] ^ k[n]
+        }
+
+        // 9. S = SHA256(C)[0..2] &amp; 0x3FFFFF
+        h := sha256.Sum256(c)
+        s := (uint32(h[0])&lt;&lt;16 | uint32(h[1])&lt;&lt;8 | uint32(h[2])) &amp; 0x3FFFFF
+
+        // 10. X = P &amp; 0x3FFFFF
+        x := p &amp; 0x3FFFFF
+
+        // 11. If S != X: FAIL
+        if s != x {
+                return "", errors.New("checksum mismatch")
+        }
+        return string(c), nil
+}
+</pre><a href="#appendix-A.2-4" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
 </section>
 </div>
 <div id="authors-addresses">
